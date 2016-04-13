@@ -21,3 +21,11 @@ Note that DSPUInt is not directly compatible with UInt, etc, because DSPUInt req
 # Delay Mismatch When You Haven't Used Pipe
 
 Take a look at your GeneratorParams. If addPipe and mulPipe are non-zero, I've automatically pipelined additions and multiplications of DSPFixed types. Therefore, an operation with a sum or product and another signal will likely have mismatched delays. Either pipeline the other signal equivalently, or, if you don't want to pipeline your add/mul, set __Pipe to 0.   
+
+--
+
+# Range Consistency Error
+
+Previous lines of code have used L in L := R. To ensure range consistency, L cannot be updated with an R of wider range. Move := earlier in the code! This error usually pops up when you reassign to a signal node. The node was already used as the input to some other operation, and the operation relied on known input ranges to infer output bitwidths & ranges. If you reassign a signal with a larger possible range to this node, the range inference previously performed will be wrong. In general, avoid signal reassignment where possible. Obviously, this will not work when you have feedback (simplest example is a counter). To get around this limitation, you need to explicitly specify the range of R to be equal to the range of L. Use L := R.shorten(L.getRange) for the types: DSPUInt, DSPSInt, DSPFixed, gen.
+
+Note, I'll make it easier to do this via something like L := R.rangeOf(L) or similar in a future update. 
