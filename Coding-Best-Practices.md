@@ -1,3 +1,5 @@
 * In general, it is a good idea to be explicit about defining signals under all possible conditions. The alternative is to first specify a default value, and only manually assign values in when conditions as needed, but when you have nested when's, this gets hairy. Changing code and ensuring your logic is still what you expect can be painful, and you're prone to weird errors. Another alternative I prefer is to skip using when statements entirely, and do everything with muxes. That way, it's impossible to miss a conditional. 
 
+* Minimize the amount of reassignments you make. For feed-forward propagation, you shouldn't need to make any reassignments. This will reduce the # of compile-time error message you'll likely see. 
+
 * Don't have arbitrary numeric constants in your code. Everything should be parameterized/dependent on some initial set of parameters. Be smart about the constant values you do choose. Specifying some arbitrarily large initial signal width leads to inefficient hardware; you should determine what the signal range can possibly be based off of your design constraints. 
