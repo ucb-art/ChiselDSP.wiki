@@ -2,6 +2,8 @@
 
 You will most likely encounter this problem after a multiply operation. If you do some kind of multiply with say, 2x Q1.15 numbers (1 integer bit, 15 fractional bits), the product will be Q2.30 (2 integer bits, 30 fractional bits). If you try to assign the Q2.30 # to something that was originally specified to be Q1.15 (i.e. via RegInit, etc.), you'll get an error saying fractional widths don't match. Following a basic multiply, I keep full precision to give you the option of trimming to your desired precision. Maybe you want to propagate #'s with extra precision (and maybe not all 30 fractional bits, but instead, keep 18 of the fractional bits) until you have to store in memory, because that affects the quality of your block (SQNR, etc.). To trim, you have to use $ or $$. x $ 15 will perform a simple truncation to leave the result with 15 fractional bits. x $$ (15, OverflowType) performs a round half-up to 15 fractional bits, with your desired overflow handling (if it's possible). Trimming removes LSB fractional bits, which affect precision. This is different from x.shorten(range), which deals with removing MSB's and reducing dynamic range. To get rid of the fractional width mismatch error on reassignment, just make sure that you've trimmed the fractional bits of the LHS signal to match the fractional bits of the RHS signal. 
 
+Note that $$ uses more logic than $, and there are other rounding modes that are yet to be supported. 
+
 --
 
 # Width=None or General Null Exception (When Getting Width) Error 
