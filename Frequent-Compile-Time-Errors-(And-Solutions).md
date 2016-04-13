@@ -14,4 +14,10 @@ You might encounter a Width=None, null exception when you try to reassign to a l
 
 # := not defined on L class ChiselDSP.DSP___ and R class Chisel.___
 
-Note that DSPUInt is not directly compatible with UInt, etc, because DSPUInt requires additional info (i.e. ranges, that UInt doesn't have). You can convert from DSPUInt to UInt by doing something like x.toUInt or use implicit conversion, but to convert a UInt to DSPUInt, you need to do DSPUInt(x,range) or DSPUInt(x,max).  
+Note that DSPUInt is not directly compatible with UInt, etc, because DSPUInt requires additional info (i.e. ranges, that UInt doesn't have). You can convert from DSPUInt to UInt by doing something like x.toUInt or use implicit conversion, but to convert a UInt to DSPUInt, you need to do DSPUInt(x,range) or DSPUInt(x,max).
+
+--
+
+# Delay Mismatch When You Haven't Used Pipe
+
+Take a look at your GeneratorParams. If addPipe and mulPipe are non-zero, I've automatically pipelined additions and multiplications of DSPFixed types. Therefore, an operation with a sum or product and another signal will likely have mismatched delays. Either pipeline the other signal equivalently, or, if you don't want to pipeline your add/mul, set __Pipe to 0.   
