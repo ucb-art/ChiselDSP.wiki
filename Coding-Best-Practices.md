@@ -4,6 +4,6 @@
 
 * Don't have arbitrary numeric constants in your code. Everything should be parameterized/dependent on some initial set of parameters. Be smart about the constant values you do choose. Specifying some arbitrarily large initial signal width leads to inefficient hardware; you should determine what the signal range can possibly be based off of your design constraints.
 
-* Be smart when using % and / for Chisel types. There are likely simpler ways to accomplish those tasks, rather than relying on ASIC/FPGA synthesis tools to drop in the right IP (which will most likely be overkill for what you need). For example, a mod operation x % n, where you guarantee x < 2n-1, can be performed with a simple subtraction + mux. 
+* Be smart when using % and / for Chisel types. There are likely simpler ways to accomplish those tasks, rather than relying on ASIC/FPGA synthesis tools to drop in the right IP (which will most likely be overkill for what you need). For example, a mod operation x % n, where you guarantee x < 2n-1, can be performed with a simple subtraction + mux. For division by powers of two, consider shifting right.
 
  
