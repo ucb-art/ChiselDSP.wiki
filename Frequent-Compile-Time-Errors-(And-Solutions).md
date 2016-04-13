@@ -9,3 +9,7 @@ You will most likely encounter this problem after a multiply operation. If you d
 You might encounter a Width=None, null exception when you try to reassign to a literal. Unfortunately, you can't reassign to a literal, and Chisel's default error is not very useful to indicate that. 
 
 --
+
+# := not defined on L class ChiselDSP.DSP___ and R class Chisel.___
+
+Note that DSPUInt is not directly compatible with UInt, etc, because DSPUInt requires additional info (i.e. ranges, that UInt doesn't have). You can convert from DSPUInt to UInt by doing something like x.toUInt or use implicit conversion, but to convert a UInt to DSPUInt, you need to do DSPUInt(x,range) or DSPUInt(x,max).  
