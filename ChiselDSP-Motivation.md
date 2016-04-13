@@ -6,4 +6,4 @@ Generator (relies on parameterization) vs. instance.
 
 --
 
-Compile-time reconfigurability vs. runtime reconfigurability.
+Compile-time parameterization vs. runtime reconfigurability.
