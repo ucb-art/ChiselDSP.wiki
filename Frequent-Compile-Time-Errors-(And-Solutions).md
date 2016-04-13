@@ -4,3 +4,8 @@ You will most likely encounter this problem after a multiply operation. If you d
 
 --
 
+# Width=None Error 
+
+You might encounter a Width=None, null exception when you try to reassign to a literal. Unfortunately, you can't reassign to a literal, and Chisel's default error is not very useful to indicate that. 
+
+--
