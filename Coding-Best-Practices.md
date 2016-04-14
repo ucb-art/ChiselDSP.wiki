@@ -1,3 +1,5 @@
+* Use *gen* instead of DSPFixed of DSPDouble
+
 * FYI, GeneratorParams should only be set at the global level! (was designed for single-project runs, rather than multi-projects). To be fixed :(
 
 * In general, it is a good idea to be explicit about defining signals under all possible conditions (i.e. when, elsewhen, **otherwise**). The alternative is to first specify a default value, and only manually assign values in when conditions as needed, but when you have nested when's, this gets hairy. Changing code and ensuring your logic is still what you expect can be painful, and you're prone to weird errors. Another alternative I prefer is to skip using when statements entirely, and do everything with muxes. That way, it's impossible to miss a conditional. 
