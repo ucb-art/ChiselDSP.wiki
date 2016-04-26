@@ -37,4 +37,5 @@ Peek/expect are mapped to an expect macro in tb.v that compares with the peeked 
 In the tree, Constraints/constrs_1 right click --> add constraints.xdc
 Simulation Sources/sim_1 right click --> add tb.v
 
+On the left side bar, under Simulation, click Run Simulation, and then Run Behavioral Simulation. 
 
