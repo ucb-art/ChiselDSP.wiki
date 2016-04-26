@@ -39,5 +39,11 @@ Simulation Sources/sim_1 right click --> add tb.v
 
 On the left side bar, under Simulation, click Run Simulation, and then Run Behavioral Simulation. 
 
-Select signal, change radix -- Specify fixed + # of fractional bits. 
+Select signal, change radix; real -- Specify fixed + # of fractional bits to display in the right fixed point notation. 
+
+Then run synthesis and rerun simulation, but this time, use post-synthesis functional simulation.
+
+If it fails, it might be because of memory mapping, etc. 
+
+Behavioral simulation verifies your code is functionally correct, but synthesis tools run through optimizations that might not do what you want. 
 
