@@ -1,4 +1,4 @@
-To start Vivado, enter into the (BWRC) console;
+To start Vivado, enter into the (BWRC) console:
 ```
 source /tools/flexlm/flexlm.cshrc
 setenv MTI_VCO_MODE 64
