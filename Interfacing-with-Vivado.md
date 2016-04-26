@@ -39,3 +39,5 @@ Simulation Sources/sim_1 right click --> add tb.v
 
 On the left side bar, under Simulation, click Run Simulation, and then Run Behavioral Simulation. 
 
+Select signal, change radix -- Specify fixed + # of fractional bits. 
+
