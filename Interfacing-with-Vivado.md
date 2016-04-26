@@ -34,4 +34,7 @@ tb.v maps step, peek/expect, and poke.
 
 Peek/expect are mapped to an expect macro in tb.v that compares with the peeked value in Chisel.
 
+In the tree, Constraints/constrs_1 right click --> add constraints.xdc
+Simulation Sources/sim_1 right click --> add tb.v
+
 
