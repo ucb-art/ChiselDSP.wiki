@@ -47,3 +47,7 @@ If it fails, it might be because of memory mapping, etc.
 
 Behavioral simulation verifies your code is functionally correct, but synthesis tools run through optimizations that might not do what you want. 
 
+
+
+Add Register @ output. Use RegInit. 16.2ns
+
