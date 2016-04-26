@@ -28,3 +28,10 @@ Testbench reset timing incorrect (changes before clk rising edge instead of afte
 
 make debug FIXED=true VERILOGTB=true
 
+In your top level directory, you'll have tb.v and constraints.xdc
+
+tb.v maps step, peek/expect, and poke. 
+
+Peek/expect are mapped to an expect macro in tb.v that compares with the peeked value in Chisel.
+
+
