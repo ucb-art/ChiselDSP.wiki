@@ -1,4 +1,5 @@
 To start Vivado, enter into the (BWRC-specific) console:
+
 ```
 source /tools/flexlm/flexlm.cshrc
 setenv MTI_VCO_MODE 64
@@ -7,3 +8,23 @@ source /tools/xilinx/14.7/ISE_DS/settings64.csh
 source /tools/xilinx/Vivado/current/settings64.csh
 vivado
 ```
+
+Create New Project 
+Go through setup with everything as default. 
+
+---
+
+`make fpga`
+
+Your Verilog file will be in `build/fpga/___.v`
+
+In Vivado, there's a file tree on the left (Hierarchy tab of Sources). Tree has Design Sources, Constraints, Simulation Sources. 
+
+Right click on Design Sources, Add Sources. Don't use Copy sources into project, so new Chisel updates will be used. 
+
+Make sure the 3 squares are on your actual top module. (Can change by right clicking a module and setting as top). 
+
+Testbench reset timing incorrect (changes before clk rising edge instead of after...) @ 3.9ns. Run w/ 16.2ns clk instead.
+
+make debug FIXED=true VERILOGTB=true
+
