@@ -49,5 +49,5 @@ Behavioral simulation verifies your code is functionally correct, but synthesis 
 
 
 
-Add Register @ output. Use RegInit. 16.2ns
+Add Register @ output. Use RegInit. 16.2ns (need reset)
 
